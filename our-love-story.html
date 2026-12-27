@@ -1,0 +1,867 @@
+
+
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Une histoire qui continue.... ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+
+ --wine:#350711;
+
+ --burgundy:#520e20;
+
+ --red:#701c32;
+
+ --gold:#c6a15b;
+
+ --pale:#ead5aa;
+
+ --ivory:#f3e7dc;
+
+ --muted:#cbb5a5;
+
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+
+ min-height:100vh;
+
+ color:var(--ivory);
+
+ background:
+
+ radial-gradient(ellipse at 15% 20%,#78243b55,transparent 45%),
+
+ radial-gradient(ellipse at 90% 85%,#782c3d44,transparent 40%),
+
+ var(--wine);
+
+ font-family:'Cormorant Garamond',serif;
+
+ overflow-x:hidden;
+
+}
+
+body:before,body:after{
+
+ position:fixed;color:var(--gold);opacity:.35;
+
+ font-size:27px;pointer-events:none;z-index:0
+
+}
+
+body:before{content:"❧ ✧";top:16px;left:16px}
+
+body:after{content:"✧ ❧";bottom:16px;right:16px}
+
+button{font-family:inherit;cursor:pointer}
+
+.screen{
+
+ display:none;position:relative;z-index:1;
+
+ min-height:100vh;width:100%;padding:42px 20px;
+
+ animation:fade .65s ease
+
+}
+
+.screen.active{display:flex;flex-direction:column;align-items:center}
+
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+h1,h2,h3{font-weight:400}
+
+h1{font-size:clamp(38px,8vw,65px);font-style:italic}
+
+h2{font-size:clamp(34px,7vw,48px);font-style:italic}
+
+p{line-height:1.9}
+
+.label{
+
+ color:var(--gold);font:10px 'Montserrat',sans-serif;
+
+ letter-spacing:4px;text-align:center
+
+}
+
+.gold-line{
+
+ width:110px;height:1px;margin:18px auto;
+
+ background:linear-gradient(90deg,transparent,var(--gold),transparent)
+
+}
+
+.gold-button{
+
+ color:var(--pale);background:transparent;
+
+ border:1px solid var(--gold);padding:13px 27px;
+
+ font:10px 'Montserrat',sans-serif;letter-spacing:3px;
+
+ transition:.3s
+
+}
+
+.gold-button:hover{background:var(--gold);color:var(--wine)}
+
+.back{
+
+ align-self:flex-start;background:none;border:0;
+
+ color:var(--pale);font-size:17px;margin-bottom:28px
+
+}
+
+.flower{color:var(--gold);font-size:25px;letter-spacing:12px;margin:15px 0}
+
+/* INTRO */
+
+#home{justify-content:center;text-align:center}
+
+.intro-subtitle{color:var(--pale);font-style:italic;font-size:20px}
+
+.envelope-wrap{width:min(330px,85vw);margin:40px auto 28px;perspective:900px}
+
+.envelope{
+
+ height:205px;position:relative;
+
+ background:linear-gradient(140deg,#791e35,#4a091a);
+
+ border:1px solid var(--gold);
+
+ box-shadow:0 20px 45px #16020999,inset 0 0 25px #a13a5033;
+
+}
+
+.envelope:before,.envelope:after{
+
+ content:"";position:absolute;inset:0
+
+}
+
+.envelope:before{background:linear-gradient(145deg,transparent 49.5%,#a64c5d 50%,transparent 50.7%)}
+
+.envelope:after{background:linear-gradient(35deg,transparent 49.5%,#8e3348 50%,transparent 50.7%)}
+
+.flap{
+
+ position:absolute;z-index:2;top:0;left:0;width:0;height:0;
+
+ border-left:164px solid transparent;border-right:164px solid transparent;
+
+ border-top:120px solid #91364a;transform-origin:top;
+
+ transition:transform 1s ease
+
+}
+
+.seal{
+
+ position:absolute;z-index:4;top:88px;left:50%;
+
+ transform:translateX(-50%);width:54px;height:54px;border-radius:50%;
+
+ display:grid;place-items:center;color:#541020;
+
+ background:radial-gradient(circle,#ead09a,#9c7136);
+
+ border:2px solid #f1dba9;font-size:25px;transition:.5s
+
+}
+
+.envelope.open .flap{transform:rotateX(180deg)}
+
+.envelope.open .seal{opacity:0}
+
+/* MENU */
+
+#menu{justify-content:center}
+
+.menu-title{text-align:center;margin:14px 0 8px}
+
+.menu-grid{width:min(550px,100%);display:grid;gap:14px;margin-top:30px}
+
+.menu-card{
+
+ width:100%;text-align:left;padding:19px;
+
+ border:1px solid #b58a4d;
+
+ background:linear-gradient(110deg,#68172a99,#3c091899);
+
+ color:var(--ivory);display:flex;align-items:center;gap:15px;
+
+ transition:.3s
+
+}
+
+.menu-card:hover{transform:translateY(-3px);background:#711d32}
+
+.menu-icon{font-size:27px;color:var(--gold);width:35px;text-align:center}
+
+.menu-card strong{display:block;font-size:22px;font-weight:500}
+
+.menu-card small{display:block;color:var(--muted);font-size:15px}
+
+.arrow{margin-left:auto;color:var(--gold);font-size:20px}
+
+/* CONTENT PAGES */
+
+.content-page{width:min(720px,100%);margin:0 auto}
+
+.page-heading{text-align:center;margin:5px 0 30px}
+
+.page-heading .flower{font-size:20px}
+
+.paper{
+
+ position:relative;padding:clamp(22px,5vw,45px);
+
+ border:1px solid #b58a4d;
+
+ background:linear-gradient(145deg,#4c0d1d,#390914);
+
+ box-shadow:0 15px 40px #16020966;
+
+}
+
+.paper:before{
+
+ content:"";position:absolute;inset:8px;
+
+ border:1px solid #c6a15b33;pointer-events:none
+
+}
+
+.letter-text{position:relative;font-size:21px;line-height:1.95;white-space:pre-line}
+
+.letter-text p{margin-bottom:18px}
+
+.signature{
+
+ color:var(--pale);font-family:'Great Vibes',cursive;
+
+ font-size:36px;text-align:right;margin-top:30px
+
+}
+
+.section-intro{
+
+ text-align:center;color:var(--muted);font-size:18px;
+
+ font-style:italic;margin-bottom:24px
+
+}
+
+.love-item{
+
+ padding:17px 18px;margin-bottom:12px;
+
+ border-left:2px solid var(--gold);
+
+ background:#ffffff08;font-size:20px;line-height:1.7
+
+}
+
+.love-item:before{content:"✧";color:var(--gold);margin-right:12px}
+
+.when-card{
+
+ border:1px solid #a77c49;padding:20px;margin-bottom:14px;
+
+ background:#ffffff08
+
+}
+
+.when-card h3{color:var(--pale);font-size:23px;font-style:italic;margin-bottom:8px}
+
+.when-card p{font-size:19px;color:var(--ivory)}
+
+/* QUIZ */
+
+.quiz-question{font-size:25px;text-align:center;margin:25px 0}
+
+.quiz-options{display:grid;gap:12px}
+
+.quiz-option{
+
+ padding:15px;border:1px solid var(--gold);
+
+ background:transparent;color:var(--ivory);
+
+ font-size:19px;transition:.2s
+
+}
+
+.quiz-option:hover{background:#722039}
+
+.quiz-option.selected{background:#8b5b30;color:white}
+
+.quiz-feedback{text-align:center;color:var(--pale);font-size:20px;margin-top:20px;min-height:32px}
+
+.quiz-next{display:block;margin:20px auto 0}
+
+.progress{text-align:center;color:var(--gold);font:11px 'Montserrat',sans-serif;letter-spacing:2px}
+
+.final-message{text-align:center;font-size:25px;line-height:1.8}
+
+footer{color:#b99a73;text-align:center;font-size:14px;margin-top:35px}
+
+@media(max-width:380px){.flap{border-left-width:calc(42.5vw);border-right-width:calc(42.5vw)}}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- INTRO -->
+
+<section id="home" class="screen active">
+
+ <div class="label">✦ A LITTLE STORY MADE FOR YOU ✦</div>
+
+ <h1 class="main-title">Une histoire<br>qui continue....</h1>
+
+ <div class="gold-line"></div>
+
+ <p class="intro-subtitle">Chaque histoire mérite d'être racontée ♡</p>
+
+ <div class="flower">❀ ✧ ❀</div>
+
+ <div class="envelope-wrap">
+
+  <div class="envelope" id="envelope">
+
+   <div class="flap"></div>
+
+   <div class="seal">♡</div>
+
+  </div>
+
+ </div>
+
+ <p style="font-style:italic;color:var(--muted);margin-bottom:18px">Une lettre t'attend...</p>
+
+ <button class="gold-button" onclick="openEnvelope()">OPEN IT ♡</button>
+
+ <div class="flower">❧ ✧ ❧</div>
+
+</section>
+
+<!-- MENU -->
+
+<section id="menu" class="screen">
+
+ <div class="label">BIENVENUE DANS NOTRE PETIT UNIVERS</div>
+
+ <h2 class="menu-title">Notre histoire ♡</h2>
+
+ <div class="gold-line"></div>
+
+ <p class="section-intro">Choisis un chapitre...</p>
+
+ <div class="menu-grid">
+
+  <button class="menu-card" onclick="showPage('letter')">
+
+   <span class="menu-icon">✉</span><span><strong>La lettre</strong><small>Quelques mots venant du cœur</small></span><span class="arrow">›</span>
+
+  </button>
+
+  <button class="menu-card" onclick="showPage('future')">
+
+   <span class="menu-icon">⌂</span><span><strong>Notre futur</strong><small>Un petit rêve de demain</small></span><span class="arrow">›</span>
+
+  </button>
+
+  <button class="menu-card" onclick="showPage('things')">
+
+   <span class="menu-icon">♡</span><span><strong>Les choses que j'aime chez toi</strong><small>Des petits détails qui te rendent unique</small></span><span class="arrow">›</span>
+
+  </button>
+
+  <button class="menu-card" onclick="showPage('when')">
+
+   <span class="menu-icon">❧</span><span><strong>Quand tu...</strong><small>Des mots pour chaque moment</small></span><span class="arrow">›</span>
+
+  </button>
+
+  <button class="menu-card" onclick="showPage('quiz')">
+
+   <span class="menu-icon">✧</span><span><strong>Le petit quiz</strong><small>Connais-tu vraiment notre histoire ?</small></span><span class="arrow">›</span>
+
+  </button>
+
+ </div>
+
+ <footer>Fait avec amour ♡</footer>
+
+</section>
+
+<!-- LETTER -->
+
+<section id="letter" class="screen">
+
+ <div class="content-page">
+
+  <button class="back" onclick="showPage('menu')">← Retour</button>
+
+  <div class="page-heading">
+
+   <div class="label">CHAPITRE I</div>
+
+   <h2>La lettre</h2>
+
+   <div class="flower">❀ ✧ ❀</div>
+
+  </div>
+
+  <div class="paper letter-text">
+
+   <p>Mon amour,</p>
+
+   <p>Je ne sais même pas par où commencer, parce qu'il y a tellement de choses que j'aimerais te dire, tellement de sentiments que les mots n'arrivent pas toujours à exprimer.</p>
+
+   <p>Je veux simplement que tu saches à quel point ta présence compte pour moi. Tu as pris une place dans ma vie que personne ne pourrait remplacer. Tu es devenu une partie de mes journées, de mes pensées, de mes sourires et de tous ces petits moments qui deviennent précieux simplement parce qu'ils me font penser à toi.</p>
+
+   <p>J'aime nos conversations, nos rires, nos petites habitudes, nos moments de folie et même nos petits désaccords. J'aime tout ce qui fait que notre histoire est la nôtre, avec ses moments magnifiques, ses difficultés et tous les souvenirs qu'on construit petit à petit.</p>
+
+   <p>Je ne te promets pas une histoire parfaite, parce que personne ne peut promettre ça. Mais je souhaite une histoire sincère, dans laquelle on apprend à se comprendre, à se pardonner, à grandir ensemble et à faire des efforts l'un pour l'autre.</p>
+
+   <p>Je veux être cette personne avec qui tu peux être toi-même, sans avoir besoin de faire semblant d'être toujours fort ou toujours heureux. Tu as le droit d'avoir des journées difficiles, de douter, de te fatiguer et de ne pas avoir les mots.</p>
+
+   <p>Merci pour les sourires que tu m'offres, pour les moments où tu me fais rire sans même essayer, pour toutes les petites attentions et pour cette place particulière que tu occupes dans mon cœur.</p>
+
+   <p>J'espère pouvoir te rendre fier, te voir réaliser tes rêves et être présente pour applaudir chacune de tes réussites. Je veux te voir heureux, épanoui et fier de la personne que tu deviens.</p>
+
+   <p>Et si un jour tu relis cette lettre, j'espère que tu te souviendras d'une chose : parmi toutes les personnes que la vie aurait pu mettre sur mon chemin, je suis heureuse que nos chemins se soient croisés.</p>
+
+   <p>Je t'aime pour ce que tu es, pour ce que nous sommes et pour tous les beaux chapitres qu'il nous reste à écrire.</p>
+
+   <p style="text-align:center;color:var(--pale);font-style:italic">Notre histoire ne s'arrête pas ici. Elle continue... ♡</p>
+
+   <div class="signature">Ton petit ange ♡</div>
+
+  </div>
+
+ </div>
+
+</section>
+
+<!-- FUTURE -->
+
+<section id="future" class="screen">
+
+ <div class="content-page">
+
+  <button class="back" onclick="showPage('menu')">← Retour</button>
+
+  <div class="page-heading">
+
+   <div class="label">CHAPITRE II</div>
+
+   <h2>Notre futur</h2>
+
+   <div class="flower">❀ ✧ ❀</div>
+
+  </div>
+
+  <div class="paper letter-text">
+
+   <p>J'imagine parfois notre futur, et je souris toute seule en pensant à toutes ces petites choses qui pourraient nous attendre.</p>
+
+   <p>J'imagine une grande et belle maison, chaleureuse, élégante, remplie de lumière et surtout remplie de vie. Une maison où chaque coin aurait son histoire, où l'on pourrait retrouver nos souvenirs dans chaque détail.</p>
+
+   <p>J'imagine nos matins ensemble, les petits-déjeuners un peu pressés, les soirées tranquilles, les discussions qui n'en finissent pas et les fous rires pour des choses complètement insignifiantes.</p>
+
+   <p>Et puis, j'imagine notre petite famille… deux petites filles et deux petits garçons. Quatre petites personnalités différentes qui rempliraient notre maison de joie, de bruit, de questions et de souvenirs inoubliables.</p>
+
+   <p>Je nous imagine les accompagner dans leurs rêves, leurs premières réussites et leurs petites aventures. Je nous imagine leur apprendre les belles valeurs, leur donner beaucoup d'amour et leur offrir un foyer dans lequel ils se sentiront toujours en sécurité.</p>
+
+   <p>Je rêve aussi de tous ces petits détails : décorer notre maison ensemble, choisir les meubles, préparer les fêtes, prendre des photos de famille, voyager et découvrir de nouveaux endroits.</p>
+
+   <p>Mais au-delà de la maison, des voyages et de tous ces projets, ce que je souhaite le plus, c'est qu'on construise une vie dans laquelle on se sent bien. Une vie avec du respect, de la complicité, de la patience et beaucoup d'amour.</p>
+
+   <p>Je sais que le futur est rempli d'inconnues, mais j'aime imaginer toutes les belles possibilités qu'il peut nous réserver.</p>
+
+   <p style="text-align:center;color:var(--pale);font-style:italic">Un jour, peut-être, nos rêves d'aujourd'hui deviendront les souvenirs de demain. ♡</p>
+
+   <div class="signature">Notre futur ♡</div>
+
+  </div>
+
+ </div>
+
+</section>
+
+<!-- THINGS I LOVE -->
+
+<section id="things" class="screen">
+
+ <div class="content-page">
+
+  <button class="back" onclick="showPage('menu')">← Retour</button>
+
+  <div class="page-heading">
+
+   <div class="label">CHAPITRE III</div>
+
+   <h2>Les choses que j'aime chez toi</h2>
+
+   <div class="flower">❀ ✧ ❀</div>
+
+  </div>
+
+  <p class="section-intro">Il y a tellement de petits détails que j'aime chez toi...</p>
+
+  <div class="paper">
+
+   <div class="love-item">J'aime ta façon de me faire sourire, même lorsque je ne m'y attends pas.</div>
+
+   <div class="love-item">J'aime ton rire et la joie qu'il apporte.</div>
+
+   <div class="love-item">J'aime ta personnalité, avec toutes ces petites choses qui te rendent unique.</div>
+
+   <div class="love-item">J'aime ta façon de parler et nos conversations qui peuvent durer des heures.</div>
+
+   <div class="love-item">J'aime les petites attentions que tu as envers moi.</div>
+
+   <div class="love-item">J'aime quand tu me racontes tes journées et que tu partages tes pensées avec moi.</div>
+
+   <div class="love-item">J'aime pouvoir rire avec toi pour des choses que personne d'autre ne comprendrait.</div>
+
+   <div class="love-item">J'aime tes rêves et ton envie d'avancer.</div>
+
+   <div class="love-item">J'aime découvrir de nouvelles choses chez toi au fil du temps.</div>
+
+   <div class="love-item">J'aime surtout le fait que tu sois toi-même.</div>
+
+   <p style="font-size:21px;text-align:center;margin-top:25px;font-style:italic;color:var(--pale)">Et si je devais choisir une seule chose, ce serait cette façon que tu as de rendre les moments ordinaires beaucoup plus beaux. ♡</p>
+
+  </div>
+
+ </div>
+
+</section>
+
+<!-- WHEN YOU -->
+
+<section id="when" class="screen">
+
+ <div class="content-page">
+
+  <button class="back" onclick="showPage('menu')">← Retour</button>
+
+  <div class="page-heading">
+
+   <div class="label">CHAPITRE IV</div>
+
+   <h2>Quand tu...</h2>
+
+   <div class="flower">❀ ✧ ❀</div>
+
+  </div>
+
+  <p class="section-intro">Quelques mots à garder près de ton cœur.</p>
+
+  <div class="when-card"><h3>Quand tu te sens inquiet...</h3><p>Rappelle-toi que je suis avec toi. Tu n'as pas besoin de tout affronter tout seul.</p></div>
+
+  <div class="when-card"><h3>Quand tu te sens heureux...</h3><p>Rappelle-toi que tu es aussi une partie de mon bonheur. Ton sourire compte énormément pour moi.</p></div>
+
+  <div class="when-card"><h3>Quand tu te sens seul...</h3><p>Rappelle-toi que je suis là, que je pense à toi et que tu peux toujours trouver une place auprès de moi.</p></div>
+
+  <div class="when-card"><h3>Quand tu doutes de toi...</h3><p>Rappelle-toi que je crois en toi, même les jours où tu as du mal à croire en tes propres capacités.</p></div>
+
+  <div class="when-card"><h3>Quand tu es fatigué...</h3><p>Rappelle-toi que tu as le droit de faire une pause. Tu n'as pas besoin d'être fort à chaque instant.</p></div>
+
+  <div class="when-card"><h3>Quand tu as l'impression de ne pas avancer...</h3><p>Rappelle-toi que chaque petit pas compte et que je serai heureuse de célébrer tes progrès.</p></div>
+
+  <div class="when-card"><h3>Quand tu réussis quelque chose...</h3><p>Rappelle-toi que je suis fière de toi et que tes réussites me rendent heureuse.</p></div>
+
+  <div class="when-card"><h3>Quand tu as une mauvaise journée...</h3><p>Rappelle-toi qu'une mauvaise journée ne signifie pas une mauvaise vie. Demain est une nouvelle occasion de sourire.</p></div>
+
+  <div class="when-card"><h3>Quand tu as besoin d'amour...</h3><p>Relis ces mots et souviens-toi que tu comptes énormément pour moi.</p></div>
+
+  <div class="paper final-message" style="margin-top:20px">
+
+   Et surtout, quand tu oublies à quel point tu es important, reviens lire cette page. Tu es aimé, tu es précieux et tu as une place irremplaçable dans mon cœur. ♡
+
+   <div class="signature">Ton petit ange ♡</div>
+
+  </div>
+
+ </div>
+
+</section>
+
+<!-- QUIZ -->
+
+<section id="quiz" class="screen">
+
+ <div class="content-page">
+
+  <button class="back" onclick="showPage('menu')">← Retour</button>
+
+  <div class="page-heading">
+
+   <div class="label">CHAPITRE V</div>
+
+   <h2>Le petit quiz</h2>
+
+   <div class="flower">❀ ✧ ❀</div>
+
+  </div>
+
+  <p class="section-intro">Voyons si tu connais vraiment notre histoire...</p>
+
+  <div class="paper">
+
+   <div class="progress" id="progress">QUESTION 1 / 5</div>
+
+   <div class="quiz-question" id="question"></div>
+
+   <div class="quiz-options" id="options"></div>
+
+   <div class="quiz-feedback" id="feedback"></div>
+
+   <button class="gold-button quiz-next" id="next" onclick="nextQuestion()" style="display:none">SUIVANT →</button>
+
+  </div>
+
+ </div>
+
+</section>
+
+<!-- END -->
+
+<section id="ending" class="screen" style="justify-content:center;text-align:center">
+
+ <div class="flower">❀ ✧ ❀</div>
+
+ <div class="label">THE END... OR JUST THE BEGINNING?</div>
+
+ <h2 style="margin:25px 0">To be continued...</h2>
+
+ <div class="gold-line"></div>
+
+ <p class="final-message">Merci de faire partie de mon histoire.<br>Et surtout, n'oublie jamais à quel point tu es aimé.</p>
+
+ <div class="signature" style="text-align:center;margin:35px">Ton petit ange ♡</div>
+
+ <button class="gold-button" onclick="showPage('menu')">RECOMMENCER ♡</button>
+
+</section>
+
+<script>
+
+function showPage(id) {
+
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+
+ document.getElementById(id).classList.add('active');
+
+ window.scrollTo({top:0,behavior:'smooth'});
+
+}
+
+function openEnvelope() {
+
+ const envelope=document.getElementById('envelope');
+
+ envelope.classList.add('open');
+
+ setTimeout(()=>showPage('menu'),1000);
+
+}
+
+/* QUIZ
+
+   Change the answers below to match your real story.
+
+   The first option is currently set as the correct answer.
+
+*/
+
+const questions=[
+
+ {
+
+  q:"Qui a avoué ses sentiments en premier ?",
+
+  a:["Moi ♡","Toi ♡"],
+
+  correct:0,
+
+  message:"Le début d'une belle histoire... ♡"
+
+ },
+
+ {
+
+  q:"Qui dit « Je t'aime » le plus souvent ?",
+
+  a:["Moi","Toi"],
+
+  correct:0,
+
+  message:"Ces trois mots ne seront jamais de trop. ♡"
+
+ },
+
+ {
+
+  q:"Qui fait rire l'autre le plus ?",
+
+  a:["Moi","Toi"],
+
+  correct:0,
+
+  message:"Nos fous rires sont parmi mes souvenirs préférés."
+
+ },
+
+ {
+
+  q:"Qui fait le premier pas après une petite dispute ?",
+
+  a:["Moi","Toi"],
+
+  correct:0,
+
+  message:"L'important, c'est de toujours se retrouver."
+
+ },
+
+ {
+
+  q:"Quelle est la chose la plus importante dans notre histoire ?",
+
+  a:["Nos souvenirs","Notre complicité","Tout ce qu'on construit ensemble"],
+
+  correct:2,
+
+  message:"Et le plus beau reste encore à venir. ♡"
+
+ }
+
+];
+
+let current=0,score=0,answered=false;
+
+function renderQuestion(){
+
+ const q=questions[current];
+
+ document.getElementById('progress').textContent=`QUESTION ${current+1} / ${questions.length}`;
+
+ document.getElementById('question').textContent=q.q;
+
+ document.getElementById('feedback').textContent="";
+
+ document.getElementById('next').style.display="none";
+
+ document.getElementById('next').textContent=current===questions.length-1?"TERMINER ♡":"SUIVANT →";
+
+ answered=false;
+
+ const options=document.getElementById('options');
+
+ options.innerHTML="";
+
+ q.a.forEach((answer,i)=>{
+
+  const btn=document.createElement('button');
+
+  btn.className="quiz-option";
+
+  btn.textContent=answer;
+
+  btn.onclick=()=>chooseAnswer(i,btn);
+
+  options.appendChild(btn);
+
+ });
+
+}
+
+function chooseAnswer(i,btn){
+
+ if(answered)return;
+
+ answered=true;
+
+ const q=questions[current];
+
+ document.querySelectorAll('.quiz-option').forEach(b=>b.disabled=true);
+
+ btn.classList.add('selected');
+
+ if(i===q.correct){
+
+  score++;
+
+  document.getElementById('feedback').textContent="Bonne réponse ! ♡ "+q.message;
+
+ }else{
+
+  document.getElementById('feedback').textContent="Hihi, la bonne réponse était : "+q.a[q.correct]+" ♡";
+
+ }
+
+ document.getElementById('next').style.display="block";
+
+}
+
+function nextQuestion(){
+
+ if(!answered)return;
+
+ current++;
+
+ if(current<questions.length){
+
+  renderQuestion();
+
+ }else{
+
+  showPage('ending');
+
+  document.querySelector('#ending .final-message').innerHTML=
+
+   `Tu as obtenu ${score} / ${questions.length} !<br><br>
+
+   Mais le plus beau dans notre histoire, ce n'est pas le score...<br>
+
+   C'est tout ce qu'il nous reste à vivre ensemble. ♡`;
+
+ }
+
+}
+
+renderQuestion();
+
+</script>
+
+</body>
+
+</html>
